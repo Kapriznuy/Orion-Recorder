@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Orion.svg" width="940" alt="Орион · Запись экрана и мгновенный повтор">
+<img src="docs/Orion.svg" width="940" alt="Орион · Запись экрана и мгновенный повтор">
 
 **[Скачать для Windows x64](https://github.com/Kapriznuy/Orion-Recorder/releases/download/v0.1.14-alpha/Orion-0.1.14-alpha.zip)**　·　[Все выпуски](https://github.com/Kapriznuy/Orion-Recorder/releases)　·　[Сообщить об ошибке](https://github.com/Kapriznuy/Orion-Recorder/issues)
 
@@ -11,7 +11,7 @@
 Включите мгновенный повтор перед игрой. Когда произойдёт что-то интересное, нажмите **Ctrl + Alt + S**. Orion сохранит последние пять минут в MP4 и продолжит вести буфер. Если прошло всего 20 секунд, в клип попадут эти 20 секунд.
 
 <table>
-<tr><td width="43%"><img src="screen0.png" alt="Главная панель Orion"></td><td>
+<tr><td width="43%"><img src="docs/screen0.png" alt="Главная панель Orion"></td><td>
 
 ### Два режима
 
@@ -47,7 +47,7 @@ SHA-256 сертификата `236C52B2B5339D826C65A2758096D7169617FA736530DA57
 
 ## Настройка
 
-<table><tr><td width="50%"><img src="screen4.png" alt="Источник, видео, буфер и папки"></td><td><img src="screen18.png" alt="Центр обновлений в Portable"></td></tr></table>
+<table><tr><td width="50%"><img src="docs/screen4.png" alt="Источник, видео, буфер и папки"></td><td><img src="docs/screen18.png" alt="Центр обновлений в Portable"></td></tr></table>
 
 - **Видео** · H.264 / MP4, 720p–1440p, 15–120 FPS. Доступная частота зависит от кодировщика и нагрузки. Для начала попробуйте 1080p30.
 - **Звук** · WASAPI, раздельные устройства и уровни микрофона и системного звука.
@@ -67,12 +67,13 @@ Windows 11 x64, .NET Framework 4.8, Direct3D 11 и Media Foundation. Для ре
 
 ```bat
 build.cmd
+cd out
 Preview.exe
 CheckUpdates.cmd
 CheckUpdates.exe
 ```
 
-Запуск приложения из сборки — `OrionHUD.exe` рядом с `Orion.Recorder.dll` и `Orion.ico`. Для регрессии интерфейса выполните `polish.cmd`, затем `Polish.exe` на тестовом ПК. Скрипты используют синтетические кадры и аудио. [Выпуск и проверка MSIX](RELEASING.md) · [Изменения](CHANGELOG.md)
+Запуск приложения из сборки — `OrionHUD.exe` рядом с `Orion.Recorder.dll` и `Orion.ico`. Для регрессии интерфейса выполните `polish.cmd`, затем `Polish.exe` на тестовом ПК. Скрипты используют синтетические кадры и аудио. [Выпуск и проверка MSIX](docs/RELEASING.md) · [Изменения](CHANGELOG.md)
 
 Код опубликован для ознакомления. Отдельная лицензия на распространение и использование пока не выбрана. Windows, .NET и инструменты Windows SDK предоставляются Microsoft отдельно.
 
