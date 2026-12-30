@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 using Windows.Management.Deployment;
 
 public sealed class UpdateFeed {
- public const string Current="0.1.14", Build="0.3.0.23";
+ public const string Current="0.1.15", Build="0.3.0.24";
  const string Pin="236C52B2B5339D826C65A2758096D7169617FA736530DA57A1EC95CFC8ED5602";
  public sealed class Asset {public string name,digest;public int size;}
  public sealed class Item {public string tag_name;public bool draft;public Asset[] assets;}
@@ -38,8 +38,11 @@ public sealed class UpdateFeed {
  static byte[] Fetch(string url,int max){
  var u=new Uri(url);
  for(int n=0;n<5;n++){
- Require(Allowed(u));var req=(HttpWebRequest)WebRequest.Create(u);
- req.UserAgent="OrionRecorder/"+Current;req.AllowAutoRedirect=false;req.Timeout=15000;req.ReadWriteTimeout=15000;
+ Require(Allowed(u));
+ // Framework csc may otherwise default to SSL 3.0 / TLS 1.0.
+ if(ServicePointManager.SecurityProtocol!=0)
+ ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12|(ServicePointManager.SecurityProtocol & (SecurityProtocolType)12288);
+ var req=(HttpWebRequest)WebRequest.Create(u);req.UserAgent="OrionRecorder/"+Current;req.AllowAutoRedirect=false;req.Timeout=15000;req.ReadWriteTimeout=15000;
  using(var res=(HttpWebResponse)req.GetResponse()){
  if((int)res.StatusCode>=300&&(int)res.StatusCode<400){u=new Uri(u,res.Headers["Location"]);continue;}
  Require(res.StatusCode==HttpStatusCode.OK&&res.ContentLength<=max);

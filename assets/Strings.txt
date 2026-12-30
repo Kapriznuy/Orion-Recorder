@@ -1,4 +1,4 @@
-﻿app|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha
+﻿app|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha
 mock|Макет · захват отключён|Preview · capture disabled|Vista previa · captura desactivada|Макет · захоплення вимкнено
 set|Настройки|Settings|Ajustes|Налаштування
 hide|Скрыть в трей|Hide to tray|Ocultar en bandeja|Сховати в трей
@@ -288,7 +288,7 @@ uNotify|Уведомлять|Notify|Notificar|Сповіщати
 uAuto|Автоматически|Automatic|Automático|Автоматично
 uCheck|Проверить|Check now|Comprobar|Перевірити
 uInstall|Обновить|Update|Actualizar|Оновити
-uIdle|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha
+uIdle|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha
 uChecking|Проверка релиза…|Checking release…|Buscando versión…|Перевірка випуску…
 uInvalid|Укажите владельца и проект GitHub|Enter GitHub owner and repository|Indica el repositorio de GitHub|Вкажіть репозиторій GitHub
 uCurrent|Новых пакетов нет|No newer package|No hay paquetes nuevos|Нових пакетів немає

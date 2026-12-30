@@ -2,7 +2,7 @@
 
 <img src="docs/Orion.svg" width="940" alt="Орион · Запись экрана и мгновенный повтор">
 
-**[Скачать для Windows x64](https://github.com/Kapriznuy/Orion-Recorder/releases/download/v0.1.14-alpha/Orion-0.1.14-alpha.zip)**　·　[Все выпуски](https://github.com/Kapriznuy/Orion-Recorder/releases)　·　[Сообщить об ошибке](https://github.com/Kapriznuy/Orion-Recorder/issues)
+**[Скачать для Windows x64](https://github.com/Kapriznuy/Orion-Recorder/releases/download/v0.1.15-alpha/Orion-0.1.15-alpha.zip)**　·　[Все выпуски](https://github.com/Kapriznuy/Orion-Recorder/releases)　·　[Сообщить об ошибке](https://github.com/Kapriznuy/Orion-Recorder/issues)
 
 </div>
 
@@ -26,7 +26,7 @@
 
 ## Первый запуск
 
-1. Скачайте **Orion-0.1.14-alpha.zip** из Releases, распакуйте всю папку и запустите **Orion.exe**.
+1. Скачайте **Orion-0.1.15-alpha.zip** из Releases, распакуйте всю папку и запустите **Orion.exe**.
 2. Выберите Portable или установку MSIX. Для Portable не нужно добавлять сертификат. При захвате Windows может показывать рамку.
 3. Откройте настройки записи, выберите окно или монитор, профиль и папку для видео. В микшере выберите динамики или наушники. Микрофон по умолчанию выключен.
 4. Включите запись или повтор. Закрытие панели оставляет захват активным. Для остановки используйте панель или меню значка в трее.
@@ -57,7 +57,7 @@ SHA-256 сертификата `236C52B2B5339D826C65A2758096D7169617FA736530DA57
 
 ## Совместимость и статус
 
-Windows 11 x64, .NET Framework 4.8, Direct3D 11 и Media Foundation. Для редакций N нужны мультимедийные компоненты. Минимальная сборка для MSIX — 20348. Работа на Windows 10 и всех видеокартах не подтверждена. Отдельный FFmpeg и OBS не нужны.
+Windows 11 x64, .NET Framework 4.8, Direct3D 11 и Media Foundation. Для редакций N нужны мультимедийные компоненты. Минимальная сборка для MSIX — 20348. Если 0.1.14 не подключается к GitHub, установите 0.1.15 вручную из ZIP. Работа на Windows 10 и всех видеокартах не подтверждена. Отдельный FFmpeg и OBS не нужны.
 
 **Alpha** · Для важных записей сначала сделайте короткий тест и проверьте звук. Автообновление через реальный переход между двумя опубликованными версиями ещё требует проверки.
 

@@ -11,8 +11,8 @@ using System.Runtime.InteropServices;
 using F=System.Windows.Forms;
 using System.Windows.Input;
 
-[assembly:System.Reflection.AssemblyVersion("0.1.14.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.1.14 Alpha")]
+[assembly:System.Reflection.AssemblyVersion("0.1.15.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.1.15 Alpha")]
 partial class Orion:Window {
  internal static void RunApp(int command){var app=new Application();var w=new Orion();if(command==1||command==5)w.ContentRendered+=delegate{if(command==0)return;int start=command;command=0;if(!w.systemDialog&&!w.r.Requesting)w.Start(start==5);};app.Run(w);}
  [DllImport("user32.dll")]static extern bool RegisterHotKey(IntPtr h,int id,uint mod,uint key);
@@ -377,9 +377,9 @@ static bool ValidFolder(string path){
  status.Text=r.Recording?RecordLabel():T(preview?"mock":r.State);
  source.Text=String.IsNullOrEmpty(r.Source)?T("noSource"):r.Source;source.ToolTip=source.Text;
  var video=Effective(r.Replay);format.Text=video.Height+"p   /   "+video.Fps+" FPS   /   "+video.Mbps+" Mbps";
- caption.Text="Orion 0.1.14 Alpha   ·   "+(preview?T("mock"):ids[0]==0?T("conflict"):KeyName(0))+"     ·     MP4  /  H.264     ·     "+(q.SystemAudio?T("sound"):T("nosound"))+(q.Mic?"   + MIC":"")+(r.Detail==""?"":"    "+r.Detail);
+ caption.Text="Orion 0.1.15 Alpha   ·   "+(preview?T("mock"):ids[0]==0?T("conflict"):KeyName(0))+"     ·     MP4  /  H.264     ·     "+(q.SystemAudio?T("sound"):T("nosound"))+(q.Mic?"   + MIC":"")+(r.Detail==""?"":"    "+r.Detail);
  safety.Visibility=live&&r.Recording?Visibility.Visible:Visibility.Collapsed;quick.ToolTip=T("stop");quick.Visibility=r.Recording?Visibility.Visible:Visibility.Collapsed;
- if(!preview){var nextIcon=CurrentIcon();if(tray.Icon!=nextIcon)tray.Icon=nextIcon;tray.Text=new string(("Orion 0.1.14 Alpha · "+TrayLabel()).Take(62).ToArray());int i=0;foreach(var id in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(id);tray.ContextMenuStrip.Items[1].Text=T(r.Replay?"disable":"ringOn")+"   "+KeyName(5);tray.ContextMenuStrip.Items[2].Text=T("save")+"   "+KeyName(4);
+ if(!preview){var nextIcon=CurrentIcon();if(tray.Icon!=nextIcon)tray.Icon=nextIcon;tray.Text=new string(("Orion 0.1.15 Alpha · "+TrayLabel()).Take(62).ToArray());int i=0;foreach(var id in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(id);tray.ContextMenuStrip.Items[1].Text=T(r.Replay?"disable":"ringOn")+"   "+KeyName(5);tray.ContextMenuStrip.Items[2].Text=T("save")+"   "+KeyName(4);
  tray.ContextMenuStrip.Items[1].Enabled=replay.IsEnabled;tray.ContextMenuStrip.Items[3].Enabled=stop.IsEnabled;tray.ContextMenuStrip.Items[2].Enabled=save.IsEnabled;}
  timer.Stop();badgeTimer.Stop();
  if(closing&&(r.Recording||compact&&!r.Active&&!r.Replay&&!r.Segmented)){if(!badge.IsVisible){badge.Show();if(hudMotion&&effects&&!light)Fade(badge,.8,1);}if(r.Active){badgeTimer.Interval=TimeSpan.FromMilliseconds(r.Replay&&!r.Recording?1000:q.Mic&&!light?80:250);badgeTimer.Start();}}else{badge.Hide();if(!closing&&r.Active)timer.Start();}
@@ -470,7 +470,7 @@ static bool ValidFolder(string path){
  #if !SYNTHETIC_UI
  if(!preview)for(int i=0;i<6;i++)Bind(i,mods[i],keys[i]);
  #endif
- if(!closing)Build();else{tray.Text="Orion 0.1.14 Alpha";int i=0;foreach(var key in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(key);tray.ContextMenuStrip.Items[3].Enabled=tray.ContextMenuStrip.Items[2].Enabled=false;}};
+ if(!closing)Build();else{tray.Text="Orion 0.1.15 Alpha";int i=0;foreach(var key in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(key);tray.ContextMenuStrip.Items[3].Enabled=tray.ContextMenuStrip.Items[2].Enabled=false;}};
  ContentRendered+=delegate{if(schedule==null)SetupFeed();WelcomeBorder();}; Loaded+=delegate{Position();motion.Enable(AnimateAvatar,true);Fold(true);};
  PreviewMouseDown+=delegate{if(headerClose!=null&&headerClose.Parent is Panel&&((Panel)headerClose.Parent).IsKeyboardFocusWithin)Keyboard.Focus(layout);};Deactivated+=delegate{var mouse=Mouse.Captured as FrameworkElement;if(mouse!=null&&Window.GetWindow(mouse)==this)mouse.ReleaseMouseCapture();ClearHeader();LostActivation();};PreviewKeyDown+=OnKeys;
  r.MovieSaved+=(path,duration)=>{int id=r.SessionId;Dispatcher.BeginInvoke(new Action(()=>{if(!exiting&&id==r.SessionId&&!r.Recording&&!r.Replay)Toast(path,duration);}));};timer.Interval=TimeSpan.FromMilliseconds(120);timer.Tick+=delegate{Texts();};

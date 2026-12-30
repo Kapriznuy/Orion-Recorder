@@ -501,7 +501,7 @@ public sealed partial class Recorder{
  static string WindowsBuild(){try{var f=FileVersionInfo.GetVersionInfo(Path.Combine(Environment.SystemDirectory,"ntdll.dll"));return f.FileBuildPart+"."+f.FilePrivatePart;}catch{return "n/a";}}
  void LogResult(string error){
  Problem=error??"";if(error=="cancel"){Problem="";return;}
- Diagnostic="Orion 0.1.14 Alpha | "+DateTime.UtcNow.ToString("s")+"Z | "+(LastReplay?"replay":"record")+" | "+(error??"ok")+" | stage="+Stage+" | HRESULT="+(Detail==""?"n/a":"0x"+Detail)+" | "+q.Height+"p"+q.Fps+" "+q.Mbps+"Mbps | MF="+(q.Gpu?"auto":"software")+" | framesVia="+(direct?"D3D11":"CPU")+" "+surfaceError+" | MFReason="+CodecFailure+" | loopback="+q.SystemAudio+" mic="+q.Mic+" | frames="+Frames+" dropped="+Dropped+" | CPU threads="+Environment.ProcessorCount+" | Windows build="+WindowsBuild()+" | packaged="+Packaged;
+ Diagnostic="Orion 0.1.15 Alpha | "+DateTime.UtcNow.ToString("s")+"Z | "+(LastReplay?"replay":"record")+" | "+(error??"ok")+" | stage="+Stage+" | HRESULT="+(Detail==""?"n/a":"0x"+Detail)+" | "+q.Height+"p"+q.Fps+" "+q.Mbps+"Mbps | MF="+(q.Gpu?"auto":"software")+" | framesVia="+(direct?"D3D11":"CPU")+" "+surfaceError+" | MFReason="+CodecFailure+" | loopback="+q.SystemAudio+" mic="+q.Mic+" | frames="+Frames+" dropped="+Dropped+" | CPU threads="+Environment.ProcessorCount+" | Windows build="+WindowsBuild()+" | packaged="+Packaged;
  if(test)return;
  try{var dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OrionRecorder");Directory.CreateDirectory(dir);
  string file=Path.Combine(dir,"capture.log");if(File.Exists(file)&&new FileInfo(file).Length>65536)File.WriteAllText(file,"");File.AppendAllText(file,Diagnostic+Environment.NewLine);}catch{}}

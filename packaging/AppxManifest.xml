@@ -4,14 +4,14 @@
  xmlns:uap11="http://schemas.microsoft.com/appx/manifest/uap/windows10/11"
  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10" IgnorableNamespaces="uap uap11 rescap desktop">
- <Identity Name="Orion.LocalRecorder" Publisher="CN=Orion Local" Version="0.3.0.23" ProcessorArchitecture="x64"/>
- <Properties><DisplayName>Orion 0.1.14 Alpha</DisplayName><PublisherDisplayName>Orion Local</PublisherDisplayName><Logo>Store.png</Logo></Properties>
+ <Identity Name="Orion.LocalRecorder" Publisher="CN=Orion Local" Version="0.3.0.24" ProcessorArchitecture="x64"/>
+ <Properties><DisplayName>Orion 0.1.15 Alpha</DisplayName><PublisherDisplayName>Orion Local</PublisherDisplayName><Logo>Store.png</Logo></Properties>
  <Resources><Resource Language="ru-RU"/><Resource Language="en-US"/><Resource Language="es-ES"/><Resource Language="uk-UA"/></Resources>
  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.20348.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
  <Applications>
  <Application Id="Recorder" Executable="OrionHUD.exe" EntryPoint="Windows.FullTrustApplication">
- <uap:VisualElements DisplayName="Orion 0.1.14 Alpha" Description="Orion 0.1.14 Alpha" BackgroundColor="#101014" Square44x44Logo="Small.png" Square150x150Logo="Large.png"/>
- <Extensions><desktop:Extension Category="windows.startupTask" Executable="OrionTray.exe" EntryPoint="Windows.FullTrustApplication"><desktop:StartupTask TaskId="OrionTray" Enabled="false" DisplayName="Orion 0.1.14 Alpha"/></desktop:Extension></Extensions>
+ <uap:VisualElements DisplayName="Orion 0.1.15 Alpha" Description="Orion 0.1.15 Alpha" BackgroundColor="#101014" Square44x44Logo="Small.png" Square150x150Logo="Large.png"/>
+ <Extensions><desktop:Extension Category="windows.startupTask" Executable="OrionTray.exe" EntryPoint="Windows.FullTrustApplication"><desktop:StartupTask TaskId="OrionTray" Enabled="false" DisplayName="Orion 0.1.15 Alpha"/></desktop:Extension></Extensions>
  </Application>
  </Applications>
  <Capabilities>
