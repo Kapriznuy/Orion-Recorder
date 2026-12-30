@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -12,6 +12,13 @@ partial class Orion{
  static System.Collections.Generic.IEnumerable<Button> Buttons(DependencyObject o){
  if(o is Button)yield return (Button)o;for(int i=0;i<System.Windows.Media.VisualTreeHelper.GetChildrenCount(o);i++)foreach(var b in Buttons(System.Windows.Media.VisualTreeHelper.GetChild(o,i)))yield return b;}
  Button RowButton(string key){foreach(var obj in page.Children){if(obj is Button&&(string)((Button)obj).Tag==key)return (Button)obj;if(obj is TextBlock&&((TextBlock)obj).Text==T(key)){var wrap=page.Children[page.Children.IndexOf((UIElement)obj)+1] as WrapPanel;if(wrap!=null)return wrap.Children.OfType<Button>().First();}var row=obj as StackPanel;if(row==null||row.Children.Count<2)continue;var title=row.Children[0] as TextBlock;if(title!=null&&title.Text==T(key))return (Button)row.Children[1];}throw new Exception(key);}
+ async void ColdTest(){
+ try{
+ await WaitTest(()=>feedDate>0&&feedState=="uCurrent"&&!IsVisible,"cold tray hidden check");
+ if(schedule.Interval!=TimeSpan.FromHours(6))throw new Exception("cadence");
+ Restore();
+ }catch(Exception e){Console.WriteLine(e);Environment.Exit(1);}
+ }
  async Task CheckNav(){
  try{
  await Task.Delay(380);effects=false;preview=true;Build();UpdateLayout();
@@ -31,7 +38,22 @@ partial class Orion{
  Press(Buttons(page).First(b=>b.ToolTip as string==T("uNotify")));if(policy!=1)throw new Exception("policy");
  policy=0;LoadFeed();if(policy!=1)throw new Exception("settings");
  tuning=true;CheckFeed(false);if(feedState!="uBusy")throw new Exception("capture gate");
- tuning=false;Console.WriteLine("PASS menu, back, notify preference, busy gate");Environment.Exit(0);
+ tuning=false;canInstall=true;if(schedule==null)SetupFeed();BuildPage();UpdateLayout();
+ int queries=0,downloads=0,applied=0;
+ queryFeed=source=>{queries++;throw new IOException();};
+ applyUpdate=(item,data)=>{if(CaptureBusy)throw new Exception("busy");applied++;return Task.FromResult(0);};
+ retrieve=(item,progress,cancel)=>{downloads++;progress(42);System.Threading.Thread.Sleep(350);if(cancel())throw new OperationCanceledException();return new byte[]{1};};
+ Action<string> click=key=>{UpdateLayout();Press(Buttons(page).First(b=>b.ToolTip as string==T(key)));};
+ click("off");policy=0;LoadFeed();if(policy!=2||!schedule.IsEnabled)throw new Exception("auto persistence");
+ schedule.Interval=TimeSpan.FromMilliseconds(30);await WaitTest(()=>feedState=="uError"&&!checking,"offline timer");
+ queryFeed=source=>{queries++;return new UpdateFeed{Tag="v0.2.1-alpha"};};
+ click("uCheck");await WaitTest(()=>percent==42,"progress");click("on");await WaitTest(()=>!checking&&applied==0&&policy==0&&!schedule.IsEnabled,"cancel auto");
+ click("uCheck");await WaitTest(()=>!checking&&feedState=="uFound"&&downloads==1,"manual check");
+ click("off");schedule.Interval=TimeSpan.FromMilliseconds(30);await WaitTest(()=>percent==42,"auto timer");tuning=true;
+ await WaitTest(()=>!checking&&feedState=="uBusy"&&applied==0,"capture during download");tuning=false;
+ schedule.Interval=TimeSpan.FromMilliseconds(30);await WaitTest(()=>staged&&applied==1&&!schedule.IsEnabled,"retry staged once");
+ feedDate=0;policy=0;LoadFeed();if(feedDate==0||policy!=2)throw new Exception("reload");
+ Console.WriteLine("PASS menu, back, notify preference, busy gate");Environment.Exit(0);
  }catch(Exception e){Console.WriteLine(e);Environment.Exit(1);}
  }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -11,10 +11,10 @@ using System.Runtime.InteropServices;
 using F=System.Windows.Forms;
 using System.Windows.Input;
 
-[assembly:System.Reflection.AssemblyVersion("0.1.15.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.1.15 Alpha")]
+[assembly:System.Reflection.AssemblyVersion("0.2.0.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.2.0 Alpha")]
 partial class Orion:Window {
- internal static void RunApp(int command){var app=new Application();var w=new Orion();if(command==1||command==5)w.ContentRendered+=delegate{if(command==0)return;int start=command;command=0;if(!w.systemDialog&&!w.r.Requesting)w.Start(start==5);};app.Run(w);}
+ internal static void RunApp(int command){var app=new Application();var w=new Orion();if(command==6){w.closing=true;app.MainWindow=w;new WindowInteropHelper(w).EnsureHandle();w.SetupFeed();app.Run();return;}if(command==1||command==5)w.ContentRendered+=delegate{if(command==0)return;int start=command;command=0;if(!w.systemDialog&&!w.r.Requesting)w.Start(start==5);};app.Run(w);}
  [DllImport("user32.dll")]static extern bool RegisterHotKey(IntPtr h,int id,uint mod,uint key);
  [DllImport("user32.dll")]static extern bool UnregisterHotKey(IntPtr h,int id);
  IntPtr handle;
@@ -377,9 +377,9 @@ static bool ValidFolder(string path){
  status.Text=r.Recording?RecordLabel():T(preview?"mock":r.State);
  source.Text=String.IsNullOrEmpty(r.Source)?T("noSource"):r.Source;source.ToolTip=source.Text;
  var video=Effective(r.Replay);format.Text=video.Height+"p   /   "+video.Fps+" FPS   /   "+video.Mbps+" Mbps";
- caption.Text="Orion 0.1.15 Alpha   ·   "+(preview?T("mock"):ids[0]==0?T("conflict"):KeyName(0))+"     ·     MP4  /  H.264     ·     "+(q.SystemAudio?T("sound"):T("nosound"))+(q.Mic?"   + MIC":"")+(r.Detail==""?"":"    "+r.Detail);
+ caption.Text="Orion 0.2.0 Alpha   ·   "+(preview?T("mock"):ids[0]==0?T("conflict"):KeyName(0))+"     ·     MP4  /  H.264     ·     "+(q.SystemAudio?T("sound"):T("nosound"))+(q.Mic?"   + MIC":"")+(r.Detail==""?"":"    "+r.Detail);
  safety.Visibility=live&&r.Recording?Visibility.Visible:Visibility.Collapsed;quick.ToolTip=T("stop");quick.Visibility=r.Recording?Visibility.Visible:Visibility.Collapsed;
- if(!preview){var nextIcon=CurrentIcon();if(tray.Icon!=nextIcon)tray.Icon=nextIcon;tray.Text=new string(("Orion 0.1.15 Alpha · "+TrayLabel()).Take(62).ToArray());int i=0;foreach(var id in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(id);tray.ContextMenuStrip.Items[1].Text=T(r.Replay?"disable":"ringOn")+"   "+KeyName(5);tray.ContextMenuStrip.Items[2].Text=T("save")+"   "+KeyName(4);
+ if(!preview){var nextIcon=CurrentIcon();if(tray.Icon!=nextIcon)tray.Icon=nextIcon;tray.Text=new string(("Orion 0.2.0 Alpha · "+TrayLabel()).Take(62).ToArray());int i=0;foreach(var id in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(id);tray.ContextMenuStrip.Items[1].Text=T(r.Replay?"disable":"ringOn")+"   "+KeyName(5);tray.ContextMenuStrip.Items[2].Text=T("save")+"   "+KeyName(4);
  tray.ContextMenuStrip.Items[1].Enabled=replay.IsEnabled;tray.ContextMenuStrip.Items[3].Enabled=stop.IsEnabled;tray.ContextMenuStrip.Items[2].Enabled=save.IsEnabled;}
  timer.Stop();badgeTimer.Stop();
  if(closing&&(r.Recording||compact&&!r.Active&&!r.Replay&&!r.Segmented)){if(!badge.IsVisible){badge.Show();if(hudMotion&&effects&&!light)Fade(badge,.8,1);}if(r.Active){badgeTimer.Interval=TimeSpan.FromMilliseconds(r.Replay&&!r.Recording?1000:q.Mic&&!light?80:250);badgeTimer.Start();}}else{badge.Hide();if(!closing&&r.Active)timer.Start();}
@@ -423,7 +423,7 @@ static bool ValidFolder(string path){
  }
 
  void Quit(){
- if(r.Busy||r.Saving||r.Requesting){Restore();return;}
+ if(installing||r.Busy||r.Saving||r.Requesting){Restore();return;}
  if(r.Active){
  var dialog=new Window{ShowInTaskbar=false,Title=T("app"),Width=370,SizeToContent=SizeToContent.Height,Topmost=true,WindowStartupLocation=WindowStartupLocation.CenterScreen,WindowStyle=WindowStyle.None,Background=Paint("#101014")};
  var box=new StackPanel{Margin=new Thickness(16)};box.Children.Add(Label(T("quit"),15));box.Children.Add(Row(Btn(T("no"),()=>dialog.DialogResult=false,145),Btn(T("yes"),()=>dialog.DialogResult=true,145,true)));dialog.Content=box;
@@ -470,7 +470,7 @@ static bool ValidFolder(string path){
  #if !SYNTHETIC_UI
  if(!preview)for(int i=0;i<6;i++)Bind(i,mods[i],keys[i]);
  #endif
- if(!closing)Build();else{tray.Text="Orion 0.1.15 Alpha";int i=0;foreach(var key in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(key);tray.ContextMenuStrip.Items[3].Enabled=tray.ContextMenuStrip.Items[2].Enabled=false;}};
+ if(!closing)Build();else{tray.Text="Orion 0.2.0 Alpha";int i=0;foreach(var key in new[]{"open","enable","save","stop","exit"})tray.ContextMenuStrip.Items[i++].Text=T(key);tray.ContextMenuStrip.Items[3].Enabled=tray.ContextMenuStrip.Items[2].Enabled=false;}};
  ContentRendered+=delegate{if(schedule==null)SetupFeed();WelcomeBorder();}; Loaded+=delegate{Position();motion.Enable(AnimateAvatar,true);Fold(true);};
  PreviewMouseDown+=delegate{if(headerClose!=null&&headerClose.Parent is Panel&&((Panel)headerClose.Parent).IsKeyboardFocusWithin)Keyboard.Focus(layout);};Deactivated+=delegate{var mouse=Mouse.Captured as FrameworkElement;if(mouse!=null&&Window.GetWindow(mouse)==this)mouse.ReleaseMouseCapture();ClearHeader();LostActivation();};PreviewKeyDown+=OnKeys;
  r.MovieSaved+=(path,duration)=>{int id=r.SessionId;Dispatcher.BeginInvoke(new Action(()=>{if(!exiting&&id==r.SessionId&&!r.Recording&&!r.Replay)Toast(path,duration);}));};timer.Interval=TimeSpan.FromMilliseconds(120);timer.Tick+=delegate{Texts();};
@@ -612,7 +612,11 @@ sealed class OrionBoot:F.NativeWindow{
  menu.Items.Add(labels["open"],null,delegate{Wake(0);});menu.Items.Add(labels["ringOn"],null,delegate{Wake(5);});
  menu.Items.Add(labels["save"]).Enabled=false;menu.Items.Add(labels["stop"]).Enabled=false;
  menu.Items.Add(labels["exit"],null,delegate{Wake(-1);});tray.Visible=true;
- F.Application.Run(loop);return action;
+ using(var wakeFeed=new F.Timer{Interval=20000}){
+ try{var folder=Recorder.Packaged?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OrionRecorder"):AppDomain.CurrentDomain.BaseDirectory;
+ var saved=File.ReadAllLines(Path.Combine(folder,"updates.txt"));
+ if(saved.Length>=2&&(saved[1]=="1"||saved[1]=="2")){wakeFeed.Tick+=delegate{wakeFeed.Stop();Wake(6);};wakeFeed.Start();}}catch(IOException){}catch(UnauthorizedAccessException){}
+ F.Application.Run(loop);return action;}
  }finally{tray.Visible=false;for(int i=0;i<6;i++)if(bound[i])UnregisterHotKey(Handle,100+i);DestroyHandle();}}}
  static string[] ReadLabels(){using(var rd=new StreamReader(typeof(OrionBoot).Assembly.GetManifestResourceStream("Strings.txt")))return rd.ReadToEnd().Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries);}
 }
@@ -631,53 +635,94 @@ partial class Orion {
  DispatcherTimer schedule;
  string FeedPath {get{return Path.Combine(pref,"updates.txt");}}
  bool CaptureBusy{get{return exiting||r.Active||r.Replay||r.Saving||r.Busy||r.Requesting||tuning||systemDialog||probeTimer!=null;}}
+ long feedDate;
+ volatile int feedGeneration;
+ TextBlock feedLabel;
+ Border meter;
+ bool canInstall=Recorder.Packaged;
+ Func<string,UpdateFeed> queryFeed=UpdateFeed.Latest;
+ Func<UpdateFeed,Action<int>,Func<bool>,byte[]> retrieve=(item,progress,cancel)=>item.Download(progress,cancel);
+ Func<UpdateFeed,byte[],System.Threading.Tasks.Task> applyUpdate=(item,data)=>item.Deploy(data);
  void LoadFeed(){
- try{var lines=File.ReadAllLines(FeedPath);repo=UpdateFeed.Repository(lines[0]);int p=int.Parse(lines[1]);if(p>=0&&p<=2)policy=p;}catch{}
+ try{var lines=File.ReadAllLines(FeedPath);var path=UpdateFeed.Repository(lines[0]);int p=int.Parse(lines[1]);
+ if(p<0||p>2)return;repo=path;policy=p;
+ if(lines.Length>2){long ticks;if(long.TryParse(lines[2],out ticks)&&ticks>0&&ticks<=DateTime.UtcNow.Ticks)feedDate=ticks;}}catch{}
+ }
+ void SaveFeed(string path,int mode,long ticks){
+ Directory.CreateDirectory(pref);string tmp=FeedPath+".new";
+ File.WriteAllLines(tmp,new[]{path,mode.ToString(),ticks.ToString()});
+ if(File.Exists(FeedPath))File.Replace(tmp,FeedPath,null);else File.Move(tmp,FeedPath);
+ repo=path;policy=mode;feedDate=ticks;
+ }
+ void PlanCheck(int seconds){
+ if(schedule==null)return;schedule.Stop();
+ if(policy==0||exiting||staged||checking)return;
+ schedule.Interval=TimeSpan.FromSeconds(seconds);schedule.Start();
  }
  void SetupFeed(){
- if(preview)return;
- LoadFeed();
- schedule=new DispatcherTimer{Interval=TimeSpan.FromSeconds(25)};
- schedule.Tick+=delegate{schedule.Stop();if(policy!=0&&!staged&&!exiting){if(!CaptureBusy&&!checking)CheckFeed(false);schedule.Interval=CaptureBusy?TimeSpan.FromMinutes(10):TimeSpan.FromHours(6);schedule.Start();}};
- if(policy!=0)schedule.Start();
+ if(preview||schedule!=null)return;
+ LoadFeed();schedule=new DispatcherTimer();
+ schedule.Tick+=delegate{schedule.Stop();if(policy!=0)CheckFeed(false);};
+ PlanCheck(25);
+ }
+ int percent=-1;
+ void ShowProgress(int value){
+ percent=value;if(tab!=18||closing||feedLabel==null)return;
+ feedLabel.Text=value<0?T(feedState):value==100?T("uVerify"):T("uProgress")+"   "+value+"%";
+ meter.Width=Math.Max(0,value)*5;
  }
  void FeedPage(){
- var input=new TextBox{Width=542,FontSize=15,Padding=new Thickness(9),MaxLength=170,Background=Paint("#101014"),Foreground=Brushes.White,BorderBrush=Paint("#FF647A"),Text=repo==""?"":"https://github.com/"+repo,IsEnabled=!checking&&!preview&&!staged};
+ var card=new StackPanel();
+ card.Children.Add(Label("Orion "+UpdateFeed.Current+" Alpha   ·   "+(canInstall?"MSIX":"Portable"),18,"#FF9CA8"));
+ card.Children.Add(Label(T("uAvailable")+"   "+(available==null?"—":available.Tag),14));
+ card.Children.Add(Label(T("uLast")+"   "+(feedDate==0?"—":new DateTime(feedDate,DateTimeKind.Utc).ToLocalTime().ToString("g")),14));
+ card.Children.Add(feedLabel=Label("",15,"#FF9CA8"));
+ meter=new Border{Height=4,CornerRadius=new CornerRadius(2),HorizontalAlignment=HorizontalAlignment.Left,Background=Paint("#FF647A")};
+ card.Children.Add(meter);ShowProgress(percent);page.Children.Add(Glass(card));
+ var input=new TextBox{Width=540,FontSize=14,Padding=new Thickness(7),MaxLength=170,Background=Paint("#101014"),Foreground=Brushes.White,BorderBrush=Paint("#FF647A"),Text="https://github.com/"+repo,IsEnabled=!checking&&!preview&&!staged};
  System.Windows.Automation.AutomationProperties.SetName(input,T("uRepo"));
- Line("uRepo",input);
- Action<int> store=next=>{
- try{var path=input.Text.Trim()==""&&next==0?"":UpdateFeed.Repository(input.Text);
- Directory.CreateDirectory(pref);File.WriteAllLines(FeedPath,new[]{path,next.ToString()});
- repo=path;policy=next;available=null;feedState="uIdle";
- if(schedule!=null){schedule.Stop();if(policy!=0){schedule.Interval=TimeSpan.FromSeconds(25);schedule.Start();}}}
- catch(FormatException){feedState="uInvalid";}catch{feedState="uError";}BuildPage();};
- var modes=new[]{"uManual","uNotify","uAuto"}.Select((key,i)=>{var b=Btn(T(key),()=>store(i),178,policy==i);b.IsEnabled=input.IsEnabled&&(i!=2||Recorder.Packaged);return (UIElement)b;}).ToArray();
- Line("uMode",modes);
- var check=Btn(T("uCheck"),()=>{if(input.Text.Trim()!=""){store(policy);if(feedState!="uIdle")return;}else{feedState="uInvalid";BuildPage();return;}CheckFeed(false);},230);
- var install=Btn(T("uInstall"),()=>CheckFeed(true),230,true);
- check.IsEnabled=input.IsEnabled;install.IsEnabled=input.IsEnabled&&available!=null&&Recorder.Packaged;
- page.Children.Add(Row(check,install));
- page.Children.Add(Label(T(feedState)+(available==null?"":"  "+available.Tag),15));
- page.Children.Add(Label(T(Recorder.Packaged?"uHint":"uPortable"),13));
+ Func<int,bool> store=next=>{
+ try{var path=UpdateFeed.Repository(input.Text);bool changed=repo!=path;
+ SaveFeed(path,next,changed?0:feedDate);feedGeneration++;if(changed)available=null;
+ feedState=available==null?"uIdle":"uFound";percent=-1;PlanCheck(25);return true;}
+ catch(FormatException){feedState="uInvalid";}catch{feedState="uError";}return false;};
+ bool auto=policy==2&&canInstall;
+ var toggle=Btn(T(auto?"on":"off"),()=>{store(auto?0:2);BuildPage();},130,auto);
+ toggle.IsEnabled=canInstall&&!preview&&!installing&&!staged&&(!checking||auto);
+ Line("uAuto",toggle);
+ if(!auto){
+ var modes=new[]{"uManual","uNotify"}.Select((key,i)=>{var b=Btn(T(key),()=>{store(i);BuildPage();},230,policy==i||i==1&&policy==2);b.IsEnabled=input.IsEnabled;return (UIElement)b;}).ToArray();
+ Line("uMode",modes);}
+ var check=Btn(T("uCheck"),()=>{if(store(policy))CheckFeed(false);else BuildPage();},258,true);
+ var install=Btn(T("uInstall"),()=>CheckFeed(true),210);
+ check.IsEnabled=input.IsEnabled;install.IsEnabled=input.IsEnabled&&available!=null&&canInstall;
+ page.Children.Add(Row(check,install));page.Children.Add(Label(T(canInstall?"uHint":"uPortable"),13));Line("uRepo",input);
  }
  async void CheckFeed(bool install){
- if(preview||checking||exiting||staged||repo=="")return;
- bool manual=tab==18&&!closing;checking=true;feedState="uChecking";
- if(manual)BuildPage();
+ if(preview||checking||exiting||staged||repo==""||install&&(!canInstall||available==null))return;
+ int id=feedGeneration;string source=repo;bool manual=tab==18&&!closing;
+ checking=true;feedState="uChecking";percent=-1;if(schedule!=null)schedule.Stop();
  try{
+ if(manual)BuildPage();
  if(CaptureBusy){feedState="uBusy";return;}
- var item=install?available:await System.Threading.Tasks.Task.Run(()=>UpdateFeed.Latest(repo));
- if(exiting)return;available=item;
- if(item==null){feedState="uCurrent";return;}
+ var item=install?available:await System.Threading.Tasks.Task.Run(()=>queryFeed(source));
+ if(exiting||id!=feedGeneration)return;
+ if(!install)SaveFeed(source,policy,DateTime.UtcNow.Ticks);
+ available=item;if(item==null){feedState="uCurrent";return;}
  feedState="uFound";
- if(install||policy==2&&Recorder.Packaged){
+ if(install||policy==2&&canInstall){
  if(CaptureBusy){feedState="uBusy";return;}
- var bytes=await System.Threading.Tasks.Task.Run(()=>item.Download());
- if(exiting||CaptureBusy){feedState="uBusy";return;}
- installing=true;await item.Deploy(bytes);staged=true;feedState="uReady";available=null;}
+ ShowProgress(0);
+ Action<int> progress=n=>Dispatcher.BeginInvoke(new Action(()=>{if(checking&&feedGeneration==id&&!installing)ShowProgress(n);}));
+ var bytes=await System.Threading.Tasks.Task.Run(()=>retrieve(item,progress,()=>id!=feedGeneration));
+ if(exiting||id!=feedGeneration)return;
+ if(CaptureBusy){feedState="uBusy";return;}
+ installing=true;ShowProgress(100);if(!closing&&tab==18)BuildPage();
+ await applyUpdate(item,bytes);staged=true;feedState="uReady";}
  if(!exiting&&!manual&&!CaptureBusy)tray.ShowBalloonTip(5000,"Orion "+item.Tag,T(feedState),F.ToolTipIcon.Info);
- }catch{feedState="uError";}finally{checking=installing=false;if(!exiting&&!closing&&tab==18)BuildPage();}
+ }catch{if(id==feedGeneration)feedState="uError";}finally{
+ checking=installing=false;percent=-1;PlanCheck(id!=feedGeneration?25:feedState=="uBusy"?60:feedState=="uError"?900:21600);
+ if(!exiting&&!closing&&tab==18)BuildPage();}
  }
 }
-
 

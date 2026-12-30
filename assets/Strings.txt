@@ -1,4 +1,4 @@
-﻿app|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha
+﻿app|Orion 0.2.0 Alpha|Orion 0.2.0 Alpha|Orion 0.2.0 Alpha|Orion 0.2.0 Alpha
 mock|Макет · захват отключён|Preview · capture disabled|Vista previa · captura desactivada|Макет · захоплення вимкнено
 set|Настройки|Settings|Ajustes|Налаштування
 hide|Скрыть в трей|Hide to tray|Ocultar en bandeja|Сховати в трей
@@ -282,13 +282,13 @@ foldersHint|Видео и откаты|Videos and replays|Vídeos y repeticiones
 
 uTitle|Центр обновлений|Update center|Actualizaciones|Центр оновлень
 uRepo|Репозиторий GitHub · владелец/проект|GitHub repository · owner/project|GitHub · propietario/proyecto|GitHub · власник/проєкт
-uMode|Выберите режим для сохранения адреса|Choose a mode to save the URL|Elige un modo para guardar la URL|Виберіть режим для збереження адреси
+uMode|Без автоустановки|Without auto-install|Sin instalación automática|Без автоінсталяції
 uManual|Вручную|Manual|Manual|Вручну
 uNotify|Уведомлять|Notify|Notificar|Сповіщати
-uAuto|Автоматически|Automatic|Automático|Автоматично
-uCheck|Проверить|Check now|Comprobar|Перевірити
+uAuto|Автоматическое обновление|Automatic updates|Actualización automática|Автоматичне оновлення
+uCheck|Проверить обновления|Check now|Comprobar|Перевірити
 uInstall|Обновить|Update|Actualizar|Оновити
-uIdle|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha|Orion 0.1.15 Alpha
+uIdle|Ожидание проверки|Waiting for check|En espera|Очікування перевірки
 uChecking|Проверка релиза…|Checking release…|Buscando versión…|Перевірка випуску…
 uInvalid|Укажите владельца и проект GitHub|Enter GitHub owner and repository|Indica el repositorio de GitHub|Вкажіть репозиторій GitHub
 uCurrent|Новых пакетов нет|No newer package|No hay paquetes nuevos|Нових пакетів немає
@@ -298,3 +298,7 @@ uBusy|Проверка отложена до завершения захвата
 uError|Сбой проверки или установки. Проверьте сеть, адрес и подпись.|Check or installation failed. Check network, URL and signature.|Comprueba la red, URL y firma.|Перевірте мережу, адресу й підпис.
 uHint|Alpha · Проверка при открытии и каждые 6 часов. Авто устанавливает подписанный MSIX после выхода.|Alpha · Checks on opening and every 6 hours. Auto applies a signed MSIX on exit.|Alpha · Al abrir y cada 6 h. Instalación automática al salir.|Alpha · При відкритті й кожні 6 год. Зміни після виходу.
 uPortable|Portable · Установка доступна в версии MSIX.|Portable · Installation requires MSIX.|Portable · Requiere MSIX para instalar.|Portable · Для встановлення потрібен MSIX.
+uLast|Последняя проверка|Last checked|Última revisión|Остання перевірка
+uAvailable|Доступная версия|Available version|Versión disponible|Доступна версія
+uProgress|Загрузка|Downloading|Descargando|Завантаження
+uVerify|Проверка и подготовка MSIX|Verifying and staging MSIX|Verificando y preparando MSIX|Перевірка й підготовка MSIX

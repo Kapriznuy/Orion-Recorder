@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 using Windows.Management.Deployment;
 
 public sealed class UpdateFeed {
- public const string Current="0.1.15", Build="0.3.0.24";
+ public const string Current="0.2.0", Build="0.3.0.25";
  const string Pin="236C52B2B5339D826C65A2758096D7169617FA736530DA57A1EC95CFC8ED5602";
  public sealed class Asset {public string name,digest;public int size;}
  public sealed class Item {public string tag_name;public bool draft;public Asset[] assets;}
@@ -35,7 +35,7 @@ public sealed class UpdateFeed {
  }return found;}
  internal static bool Allowed(Uri u){
  return u.Scheme=="https"&&u.IsDefaultPort&&u.UserInfo==""&&new[]{"api.github.com","github.com","release-assets.githubusercontent.com","objects.githubusercontent.com"}.Contains(u.Host);}
- static byte[] Fetch(string url,int max){
+ static byte[] Fetch(string url,int max,Action<int> report=null,Func<bool> cancel=null){
  var u=new Uri(url);
  for(int n=0;n<5;n++){
  Require(Allowed(u));
@@ -47,7 +47,7 @@ public sealed class UpdateFeed {
  if((int)res.StatusCode>=300&&(int)res.StatusCode<400){u=new Uri(u,res.Headers["Location"]);continue;}
  Require(res.StatusCode==HttpStatusCode.OK&&res.ContentLength<=max);
  using(var stream=res.GetResponseStream())using(var mem=new MemoryStream()){
- byte[] chunk=new byte[32768];int len;while((len=stream.Read(chunk,0,chunk.Length))>0){Require(mem.Length+len<=max);mem.Write(chunk,0,len);}return mem.ToArray();}}}
+ byte[] chunk=new byte[32768];int len,last=-1;while((len=stream.Read(chunk,0,chunk.Length))>0){Require(mem.Length+len<=max);if(cancel!=null&&cancel())throw new OperationCanceledException();mem.Write(chunk,0,len);int pct=(int)(100L*mem.Length/max);if(report!=null&&pct!=last)report(last=pct);}return mem.ToArray();}}}
  throw new InvalidDataException();}
  public static UpdateFeed Latest(string repo){
  return Parse(repo,System.Text.Encoding.UTF8.GetString(Fetch("https://api.github.com/repos/"+Repository(repo)+"/releases?per_page=30",2097152)),new Version(Current));}
@@ -66,8 +66,8 @@ public sealed class UpdateFeed {
  var id=doc.DocumentElement["Identity"];
  Require(id.GetAttribute("Name")=="Orion.LocalRecorder"&&id.GetAttribute("Publisher")==cert.Subject&&id.GetAttribute("ProcessorArchitecture")=="x64"&&new Version(id.GetAttribute("Version"))>installed);
  Require(doc.DocumentElement["Properties"]["DisplayName"].InnerText=="Orion "+Tag.Split('-')[0].Substring(1)+" Alpha");}}
- public byte[] Download(){
- var data=Fetch("https://github.com/"+Repository(Repo)+"/releases/download/"+Tag+"/Orion.msix",Size);
+ public byte[] Download(){return Download(null,null);} public byte[] Download(Action<int> report,Func<bool> cancel){
+ var data=Fetch("https://github.com/"+Repository(Repo)+"/releases/download/"+Tag+"/Orion.msix",Size,report,cancel);
  Verify(data,new Version(Build));return data;}
  public async Task Deploy(byte[] data){
  if(!Recorder.Packaged)throw new InvalidOperationException();

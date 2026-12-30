@@ -12,7 +12,7 @@ $s=Get-AuthenticodeSignature (Join-Path $root $name)
 if($s.SignerCertificate.GetCertHashString([Security.Cryptography.HashAlgorithmName]::SHA256) -ne $pin){throw 'signer'}
 $s.StatusMessage
 }
-$zip=Join-Path $PWD 'Orion-0.1.15-alpha.zip'
+$zip=Join-Path $PWD 'Orion-0.2.0-alpha.zip'
 $clean=Join-Path $PWD ('Verify-'+[guid]::NewGuid().ToString('N'))
 $files=Get-ChildItem $root -File -Recurse
 if($files.Count -ne 9 -or ($files|Where-Object {$_.Extension -notin '.exe','.dll','.ico','.cer','.msix','.txt'})){throw 'payload'}

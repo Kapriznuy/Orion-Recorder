@@ -11,10 +11,10 @@ using System.Diagnostics;
 using System.Xml;
 using Windows.Management.Deployment;
 using Windows.ApplicationModel;
-[assembly:System.Reflection.AssemblyVersion("0.1.15.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.1.15 Alpha")]
+[assembly:System.Reflection.AssemblyVersion("0.2.0.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.2.0 Alpha")]
 class Setup {
- const string Title="Orion 0.1.15 Alpha",Pkg="Orion.LocalRecorder",Publisher="CN=Orion Local",Build="0.3.0.24",Expected="PKGHASH",Pin="CERHASH";
+ const string Title="Orion 0.2.0 Alpha",Pkg="Orion.LocalRecorder",Publisher="CN=Orion Local",Build="0.3.0.25",Expected="PKGHASH",Pin="CERHASH";
  static string root=AppDomain.CurrentDomain.BaseDirectory, file=Path.Combine(root,"Orion.msix"),pub=Path.Combine(root,"Orion-Alpha.cer");
  static void Require(bool value,string msg){if(!value)throw new InvalidDataException(msg);}
  static string Hash(byte[] bytes){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","");}
