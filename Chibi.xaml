@@ -1,0 +1,8 @@
+﻿<Canvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="72" Height="72" Background="Transparent" ToolTip="Перетащите Ориона">
+<Ellipse Width="68" Height="68" Canvas.Left="2" Canvas.Top="2" Stroke="#792034"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#991932" Offset="0"/><GradientStop Color="#260E19" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+<Path Fill="#100D15" Stroke="#BD3048" Data="M9,53 L14,36 9,39 16,25 15,8 29,16 Q39,11 45,15 L58,7 56,24 64,38 59,36 63,53 51,50 56,62 Q36,74 16,62 L21,49 Z"/>
+<Path Fill="#32212F" Data="M14,37 Q20,10 45,17 L57,13 54,23 60,38 47,27 49,33 38,24 28,35 29,28 Z"/>
+<Path Stroke="#CA1C3B" StrokeThickness="3" Data="M21,51 Q36,60 51,51 M44,55 L49,63"/>
+<Canvas Name="Eyes" Width="36" Height="10" Canvas.Left="18" Canvas.Top="36"><Canvas.Effect><DropShadowEffect Color="#FF002A" BlurRadius="8" ShadowDepth="0"/></Canvas.Effect>
+<Path Fill="#FF2344" Data="M2,1 L14,4 Q12,15 2,1 M34,1 L22,4 Q24,15 34,1"/>
+<Path Stroke="#FFBBC0" StrokeThickness="1.6" Data="M7,4 L11,5 M29,4 L25,5"/></Canvas></Canvas>

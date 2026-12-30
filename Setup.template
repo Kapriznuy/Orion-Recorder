@@ -1,0 +1,140 @@
+﻿using System;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Security.Cryptography.Pkcs;
+using System.Security.Cryptography.X509Certificates;
+using System.Windows.Forms;
+using System.Threading.Tasks;
+using System.Diagnostics;
+using System.Xml;
+using Windows.Management.Deployment;
+using Windows.ApplicationModel;
+[assembly:System.Reflection.AssemblyVersion("0.1.14.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.1.14 Alpha")]
+class Setup {
+ const string Title="Orion 0.1.14 Alpha",Pkg="Orion.LocalRecorder",Publisher="CN=Orion Local",Build="0.3.0.23",Expected="PKGHASH",Pin="CERHASH";
+ static string root=AppDomain.CurrentDomain.BaseDirectory, file=Path.Combine(root,"Orion.msix"),pub=Path.Combine(root,"Orion-Alpha.cer");
+ static void Require(bool value,string msg){if(!value)throw new InvalidDataException(msg);}
+ static string Hash(byte[] bytes){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","");}
+ static bool Trusted(X509Certificate2 signer){
+ using(var store=new X509Store(StoreName.TrustedPeople,StoreLocation.LocalMachine)){
+ store.Open(OpenFlags.OpenExistingOnly|OpenFlags.ReadOnly);return store.Certificates.Cast<X509Certificate2>().Any(c=>c.RawData.SequenceEqual(signer.RawData));}}
+ static void Identity(string name,string publisher){Require(name==Pkg&&publisher==Publisher,"Не совпадают имя пакета или издатель.");}
+ static bool Check(string msix,string cer){
+ var data=File.ReadAllBytes(msix);Require(Hash(data)==Expected,"Нарушена целостность Orion.msix.");
+ var raw=File.ReadAllBytes(cer);Require(Hash(raw)==Pin,"Подмена сертификата.");
+ using(var z=new ZipArchive(new MemoryStream(data),ZipArchiveMode.Read)){
+ var doc=new XmlDocument{XmlResolver=null};using(var stream=z.GetEntry("AppxManifest.xml").Open())doc.Load(stream);
+ var id=doc.DocumentElement["Identity"];Identity(id.GetAttribute("Name"),id.GetAttribute("Publisher"));
+ Require(id.GetAttribute("Version")==Build&&id.GetAttribute("ProcessorArchitecture")=="x64","Неверная версия или архитектура.");
+ var cms=new SignedCms();using(var sig=z.GetEntry("AppxSignature.p7x").Open())using(var m=new MemoryStream()){sig.CopyTo(m);cms.Decode(m.ToArray().Skip(4).ToArray());}
+ Require(cms.SignerInfos.Count==1,"Неверная подпись.");cms.CheckSignature(true);
+ var cert=cms.SignerInfos[0].Certificate;
+ Require(cert!=null&&cert.Subject==Publisher&&cert.RawData.SequenceEqual(raw),"Издатель подписи не совпадает.");
+ Require(DateTime.Now>=cert.NotBefore&&DateTime.Now<=cert.NotAfter,"Срок сертификата не подходит. Проверьте часы Windows и версию сборки.");
+ return Trusted(cert);}}
+ static Package Installed(PackageManager pm){
+ var found=pm.FindPackagesForUser("").Where(x=>x.Id.Name==Pkg&&!x.IsResourcePackage).ToArray();
+ foreach(var p in found){Identity(p.Id.Name,p.Id.Publisher);Require(!p.IsDevelopmentMode&&p.SignatureKind!=PackageSignatureKind.None,"Обнаружен другой вариант пакета. Установка остановлена.");}
+ return found.OrderByDescending(p=>VersionOf(p)).FirstOrDefault();}
+ static Version VersionOf(Package p){var v=p.Id.Version;return new Version(v.Major,v.Minor,v.Build,v.Revision);}
+ static string Plan(Version v){return v==null?"install":v<new Version(Build)?"update":"launch";}
+ static void Notice(string msg){MessageBox.Show(msg,Title,MessageBoxButtons.OK,MessageBoxIcon.Information);}
+ static string Details(){return "Издатель   ·   "+Publisher+"\nФайл   ·   "+Path.GetFullPath(pub)+"\nSHA-256\n"+Pin.Substring(0,32)+"\n"+Pin.Substring(32)+"\nЛокальный компьютер → Доверенные лица\nLocalMachine\\TrustedPeople";}
+ static string Risk="Тестовая подпись нужна для установки MSIX. Доверие действует для всех пользователей этого ПК и других приложений с этой подписью. Сверьте отпечаток с автором. При сомнениях выберите Portable с рамкой Windows.";
+ static DialogResult Page(string title,string body,string primary,bool portable=false){
+ using(var f=new Form()){
+ f.Text=Title;f.Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+ f.StartPosition=FormStartPosition.CenterScreen;f.MaximizeBox=false;f.MinimizeBox=false;
+ f.BackColor=System.Drawing.Color.FromArgb(16,16,21);f.ForeColor=System.Drawing.Color.White;
+ f.Font=new System.Drawing.Font("Segoe UI",10);f.AutoScaleMode=AutoScaleMode.None;
+ int k=f.Font.Height;f.ClientSize=new System.Drawing.Size(Math.Min(33*k,Screen.PrimaryScreen.WorkingArea.Width-64),Math.Min(26*k,Screen.PrimaryScreen.WorkingArea.Height-80));
+ int w=f.ClientSize.Width,h=f.ClientSize.Height;
+ var label=new Label{Text="ОРИОН   /   "+title,ForeColor=System.Drawing.Color.FromArgb(255,92,117),Font=new System.Drawing.Font(f.Font,System.Drawing.FontStyle.Bold),AutoEllipsis=true};
+ label.SetBounds(k,k,w-2*k,k*2);f.Controls.Add(label);
+ var text=new TextBox{Text=body.Replace("\n","\r\n"),ReadOnly=true,Multiline=true,WordWrap=true,ScrollBars=ScrollBars.Vertical,BackColor=System.Drawing.Color.FromArgb(29,24,31),ForeColor=System.Drawing.Color.White,BorderStyle=BorderStyle.None,AccessibleName=title};
+ text.SetBounds(k,3*k,w-2*k,h-7*k);f.Controls.Add(text);
+ var names=new[]{"Отмена",portable?"Portable с рамкой":"",primary};
+ for(int i=0;i<3;i++){if(names[i]=="")continue;
+ var b=new Button{Text=names[i],DialogResult=new[]{DialogResult.Cancel,DialogResult.Retry,DialogResult.OK}[i],FlatStyle=FlatStyle.Flat,BackColor=i==2?System.Drawing.Color.FromArgb(165,29,58):System.Drawing.Color.FromArgb(52,42,52)};
+ b.FlatAppearance.BorderSize=0;b.SetBounds(k+i*(w-2*k)/3,h-3*k,(w-2*k)/3-5,2*k);f.Controls.Add(b);if(i==0){f.CancelButton=b;f.ActiveControl=b;}}
+ return f.ShowDialog();}}
+ static int Portable(){
+ if(Busy()){Notice("Orion уже запущен. Откройте его из трея.");return 2;}
+ var dir=Path.Combine(root,"Portable");var exe=Path.Combine(dir,"OrionHUD.exe");
+ Require(Hash(File.ReadAllBytes(exe))=="EXEPIN"&&Hash(File.ReadAllBytes(Path.Combine(dir,"Orion.Recorder.dll")))=="DLLPIN"&&Hash(File.ReadAllBytes(Path.Combine(dir,"Orion.ico")))=="ICOPIN","Проверка Portable не пройдена.");
+ Process.Start(new ProcessStartInfo(exe){UseShellExecute=false,WorkingDirectory=dir});return 0;}
+ static int Fallback(string info){return Page("Без установки",info+"\n\nМожно запустить Portable без изменения доверия. Рамка Windows останется. Настройки этой копии хранятся отдельно.","Запустить Portable")==DialogResult.OK?Portable():2;}
+ static bool AskTrust(Func<bool> elevated){
+ try{return elevated();}catch(System.ComponentModel.Win32Exception){return false;}catch(UnauthorizedAccessException){return false;}}
+ static bool Elevate(){
+ using(var helper=Process.Start(new ProcessStartInfo(Application.ExecutablePath,"--confirm-trust"){UseShellExecute=true,Verb="runas"})){
+ helper.WaitForExit();return helper.ExitCode==0&&Check(file,pub);}}
+
+ static bool Busy(){return Process.GetProcessesByName("OrionHUD").Length>0;}
+ static T Wait<T>(Windows.Foundation.IAsyncOperation<T> op){var t=new TaskCompletionSource<T>();op.Completed=(a,b)=>{try{t.SetResult(a.GetResults());}catch(Exception e){t.SetException(e);}};return t.Task.GetAwaiter().GetResult();}
+ static T Wait<T,U>(Windows.Foundation.IAsyncOperationWithProgress<T,U> op){var t=new TaskCompletionSource<T>();op.Completed=(a,b)=>{try{t.SetResult(a.GetResults());}catch(Exception e){t.SetException(e);}};return t.Task.GetAwaiter().GetResult();}
+ static bool Grant(){
+ var raw=File.ReadAllBytes(pub);
+ Require(Hash(raw)==Pin,"Сертификат не совпадает.");
+ using(var cert=new X509Certificate2(raw)){
+ if(Trusted(cert))return true;
+ if(Page("Подтверждение доверия",Details()+"\n\n"+Risk,"Добавить сертификат")!=DialogResult.OK)return false;
+ using(var store=new X509Store(StoreName.TrustedPeople,StoreLocation.LocalMachine)){
+ store.Open(OpenFlags.OpenExistingOnly|OpenFlags.ReadWrite);store.Add(cert);}
+ return Trusted(cert);}}
+ static int Run(string[] args){
+ bool test=args.Contains("--check"),local=args.Contains("--local-update");
+ var pm=new PackageManager();var existing=Installed(pm);string action=Plan(existing==null?null:VersionOf(existing));
+ if(test){
+ bool trust=Check(file,pub);
+ Require(Details().Contains(Path.GetFullPath(pub))&&Details().Contains(@"LocalMachine\TrustedPeople"),"path");
+ Require(!AskTrust(()=>false)&&!AskTrust(()=>{throw new System.ComponentModel.Win32Exception(1223);})&&!AskTrust(()=>{throw new UnauthorizedAccessException();})&&AskTrust(()=>true),"mock UAC");
+ Require(Plan(null)=="install"&&Plan(new Version("0.3.0.10"))=="update"&&Plan(new Version(Build))=="launch"&&Plan(new Version("0.4.0.1"))=="launch","plan");
+ try{Identity(Pkg,"CN=Wrong");throw new Exception("publisher");}catch(InvalidDataException){}
+ if(args.Contains("--log"))File.WriteAllText(Path.Combine(root,"check.log"),"PASS signed, identity, version, plan="+action+", trusted="+trust+", busy="+Busy());return 0;}
+ if(args.Contains("--confirm-trust")){Check(file,pub);return Grant()?0:2;}
+ if(local&&action!="update")return 0;
+ if(action!="launch"){
+ using(var hold=File.Open(file,FileMode.Open,FileAccess.Read,FileShare.Read)){
+ bool trusted=Check(file,pub);
+ if(!trusted){
+ if(local)return 12;
+ var d=Page("Первый запуск   ·   доверие",Risk+"\n\n"+Details()+"\n\nДалее Windows может запросить права администратора. Решение о доверии подтверждается отдельно.","Продолжить",true);
+ if(d==DialogResult.Retry)return Portable();if(d!=DialogResult.OK)return 2;
+ if(!AskTrust(Elevate))return Fallback("Подтверждение отменено или доверие не установлено.");}
+ if(!local){
+ var d=Page("Пакет проверен",Title+"   ·   "+Build+"\n"+(existing==null?"Первая установка":("Установлено "+VersionOf(existing)))+"\n\nСертификат Orion Local находится в «Доверенных лицах». Для просмотра или удаления откройте certlm.msc → Доверенные лица → Сертификаты и сверьте отпечаток. Удаление может помешать обновлениям.\n\n"+Details()+"\n\nЕсли Orion работает, установка дождётся выхода из трея. Захват не запустится.",action=="install"?"Установить":"Обновить",true);
+ if(d==DialogResult.Retry)return Portable();if(d!=DialogResult.OK)return 2;}
+
+ if(Busy()){
+ using(var icon=new NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath),Visible=true,Text=Title}){
+ icon.ShowBalloonTip(7000,Title,"Обновление отложено. После завершения записи и повтора выйдите из Orion через трей.",ToolTipIcon.Info);
+ while(Busy())System.Threading.Thread.Sleep(2000);}}
+ existing=Installed(pm);
+ if(existing==null||Plan(VersionOf(existing))!="launch"){
+ if(local&&existing==null)return 3;
+ Require(Check(file,pub)&&!Busy(),"Не удалось подтвердить доверие или Orion снова запущен.");
+ try{var result=Wait(pm.AddPackageAsync(new Uri(file),null,DeploymentOptions.None));
+ if(result.ExtendedErrorCode!=null&&result.ExtendedErrorCode.HResult<0)throw new Exception(result.ErrorText);}catch(Exception ex){if(local)throw;return Fallback("Windows не установила пакет. "+ex.Message);}
+ existing=Installed(pm);}}}
+ Require(existing!=null&&Plan(VersionOf(existing))=="launch"&&existing.Status.VerifyIsOK(),"Windows не подтвердила установку нужной версии.");
+ if(Busy()){Notice("Orion уже открыт. Вызовите его из трея или горячей клавишей.");return 0;}
+ var entries=Wait(existing.GetAppListEntriesAsync());
+ var entry=entries.Single(x=>x.AppUserModelId==existing.Id.FamilyName+"!Recorder");
+ Require(Wait(entry.LaunchAsync()),"Windows не запустила Orion. Попробуйте через меню «Пуск».");return 0;}
+ [MTAThread]static int Main(string[] args){
+ try{Application.EnableVisualStyles();Require(Environment.Is64BitOperatingSystem,"Нужна Windows x64.");
+ if(args.Contains("--check")||args.Contains("--confirm-trust"))return Run(args);
+ bool first;using(var mutex=new System.Threading.Mutex(true,@"Local\Orion.LocalRecorder.Bootstrap",out first)){
+ if(!first){Notice("Запуск или обновление Orion уже выполняется.");return 4;}return Run(args);}
+ }catch(Exception e){if(args.Contains("--check")){if(args.Contains("--log"))File.WriteAllText(Path.Combine(root,"check.log"),e.Message);}else Notice("Не удалось запустить Orion. "+e.Message+"\n0x"+e.HResult.ToString("X8")+"\nРаспакуйте архив целиком. На неподдерживаемой системе доступен Portable\\OrionHUD.exe с рамкой.");return 1;}}
+}
+
+
+
+
+
+

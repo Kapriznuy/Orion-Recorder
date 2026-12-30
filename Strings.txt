@@ -1,0 +1,300 @@
+﻿app|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha
+mock|Макет · захват отключён|Preview · capture disabled|Vista previa · captura desactivada|Макет · захоплення вимкнено
+set|Настройки|Settings|Ajustes|Налаштування
+hide|Скрыть в трей|Hide to tray|Ocultar en bandeja|Сховати в трей
+close|Закрыть|Close|Cerrar|Закрити
+open|Открыть Орион|Open Orion|Abrir Orion|Відкрити Orion
+exit|Выход|Exit|Salir|Вийти
+rec|Записать видео|Record video|Grabar vídeo|Записати відео
+info|AVI   /   до 720p   /   15 кадров/с   /   без звука|AVI   /   up to 720p   /   15 fps   /   no audio|AVI sin audio|AVI без звуку
+start|Начать запись|Start recording|Iniciar grabación|Почати запис
+stop|Остановить запись|Stop recording|Detener grabación|Зупинити запис
+pause|Пауза|Pause|Pausa|Пауза
+resume|Продолжить|Resume|Reanudar|Продовжити
+replay|МГНОВЕННЫЙ ПОВТОР|INSTANT REPLAY|REPETICIÓN|МИТТЄВИЙ ПОВТОР
+enable|Включить буфер|Enable buffer|Activar búfer|Увімкнути буфер
+disable|Сохранить и выключить|Save and turn off|Guardar y apagar|Зберегти й вимкнути
+save|Сохранить откат|Save replay|Guardar repetición|Зберегти повтор
+buffer|До 5 минут в памяти  ·  512 МБ|Up to 5 minutes in memory  ·  512 MB|Hasta 5 minutos|До 5 хвилин
+folder|Открыть папку видео|Open video folder|Abrir carpeta de vídeos|Відкрити теку відео
+position|Панель|Panel|Panel|Панель
+right|Справа|Right|Derecha|Праворуч
+top|Сверху|Top|Arriba|Зверху
+left|Слева|Left|Izquierda|Ліворуч
+lang|Язык|Language|Idioma|Мова
+keys|Показать / скрыть|Show / hide|Mostrar u ocultar|Показати чи сховати
+motion|Плавные переходы и движения|Transitions and motion|Animaciones|Анімації
+avatar|Показывать чибика|Show avatar|Mostrar avatar|Показати аватар
+back|К рекордеру|Back to recorder|Volver al grabador|До запису
+tray|Дважды щёлкните по роботу в трее|Double-click the tray robot|Doble clic en el robot de la bandeja|Двічі клацніть робота у треї
+conflict|Сочетание занято|Shortcut unavailable|Atajo no disponible|Комбінація недоступна
+prefs|Не удалось сохранить настройки|Could not save settings|No se guardaron los ajustes|Не вдалося зберегти налаштування
+path|Ошибка доступа к папке|Cannot open video folder|No se pudo abrir la carpeta|Не вдалося відкрити теку
+halt|Стоп|Stop|Parar|Стоп
+short|Пауза   Ctrl+Alt+P    ·    Стоп   Ctrl+Alt+X|Pause   Ctrl+Alt+P    ·    Stop   Ctrl+Alt+X|Pausa Ctrl+Alt+P · Parar Ctrl+Alt+X|Пауза Ctrl+Alt+P · Стоп Ctrl+Alt+X
+ready|Готов к записи|Ready to record|Listo para grabar|Готово до запису
+pick|Выберите окно или экран|Choose a window or display|Elige ventana o pantalla|Виберіть вікно чи екран
+cancel|Выбор отменён|Selection cancelled|Selección cancelada|Вибір скасовано
+live|Буфер активен|Buffer active|Búfer activo|Буфер активний
+record|Идёт запись|Recording|Grabando|Запис
+launch|Ошибка запуска|Start failed|Error de inicio|Помилка запуску
+resize|Размер изменён · захват остановлен|Source resized · capture stopped|Cambió el tamaño · captura detenida|Розмір змінився · запис зупинено
+failed|Сбой захвата|Capture failed|Error de captura|Помилка захоплення
+wait|Буфер активен · ждём кадр|Buffer active · waiting for frames|Búfer activo · esperando fotogramas|Буфер активний · очікування кадрів
+saving|Буфер активен · сохранение|Buffer active · saving|Búfer activo · guardando|Буфер активний · збереження
+savedlive|Буфер активен · повтор сохранён|Buffer active · replay saved|Búfer activo · repetición guardada|Буфер активний · повтор збережено
+saved|Повтор сохранён|Replay saved|Repetición guardada|Повтор збережено
+badlive|Буфер активен · ошибка файла|Buffer active · file error|Búfer activo · error de archivo|Буфер активний · помилка файлу
+bad|Ошибка сохранения|Save failed|Error al guardar|Помилка збереження
+corrupt|Ошибка файла · проверьте видео|File error · check the video|Revisa el archivo de vídeo|Перевірте відеофайл
+done|Сохранено в Видео / Orion|Saved to Videos / Orion|Guardado en Vídeos / Orion|Збережено у Відео / Orion
+end|Захват остановлен|Capture stopped|Captura detenida|Захоплення завершено
+writing|Сохранение повтора…|Saving replay…|Guardando repetición…|Збереження повтору…
+full|Достигнут лимит AVI · запись остановлена|AVI limit reached · recording stopped|Límite AVI alcanzado|Досягнуто межі AVI
+stopall|Остановить захват|Stop capture|Detener captura|Зупинити захоплення
+startkey|Запись|Record|Grabar|Записати
+savekey|Повтор|Save replay|Guardar repetición|Зберегти повтор
+busy|Дождитесь завершения операции|Wait for the operation to finish|Espera a que termine la operación|Зачекайте до завершення операції
+mini|Свернуть|Minimize|Minimizar|Згорнути
+quit|Завершить захват и выйти? Запись будет сохранена. Несохранённый буфер будет очищен.|Stop capture and exit? Recording will be saved. Unsaved replay will be cleared.|¿Detener y salir? Se guardará la grabación y se perderá el búfer sin guardar.|Зупинити й вийти? Запис збережеться. Незбережений буфер буде очищено.
+yes|Выйти|Exit|Salir|Вийти
+no|Отмена|Cancel|Cancelar|Скасувати
+stopTip|Остановить без сохранения буфера|Stop and discard unsaved buffer|Detener y descartar el búfer|Зупинити й очистити буфер
+only|Сначала остановите текущий режим|Stop the active mode first|Primero detén la captura|Спочатку зупиніть захоплення
+choose|Выбор окна или экрана|Choose a window or display|Elige ventana o pantalla|Виберіть вікно чи екран
+RU|RU|RU|RU|RU
+EN|EN|EN|EN|EN
+subtitle|Р Е К О Р Д Е Р|R E C O R D E R|G R A B A D O R|З А П И С
+disk|Недостаточно места на диске|Not enough disk space|Espacio insuficiente|Бракує місця на диску
+slow|Ошибка записи · диск не успевает|Write failed · disk too slow|Error de escritura · disco lento|Помилка запису · повільний диск
+finishing|Завершение записи…|Finishing recording…|Finalizando grabación…|Завершення запису…
+mocktip|Запустите OrionHUD.exe для записи|Run OrionHUD.exe to record|Ejecuta OrionHUD.exe para grabar|Для запису запустіть OrionHUD.exe
+mockfoot|Изменения в макете не сохраняются|Preview changes are not saved|La vista previa no guarda cambios|У макеті зміни не зберігаються
+unavailable|×  Сочетание недоступно|×  Shortcut unavailable|× Atajo no disponible|× Комбінація недоступна
+noFrames|Нет кадров · захват остановлен|No frames · capture stopped|Sin fotogramas · captura detenida|Немає кадрів · запис зупинено
+disklive|Буфер активен · диск заполнен|Buffer active · disk full|Búfer activo · disco lleno|Буфер активний · диск заповнено
+border|Запись без рамки|Borderless capture|Captura sin borde|Запис без рамки
+unsupported|Windows не поддерживает режим. Рамка останется.|Windows does not support this mode. The border stays on.|Windows no admite este modo. Se mantiene el borde.|Windows не підтримує цей режим. Рамка залишиться.
+package|Нужен установленный пакет MSIX. Рамка останется.|An installed MSIX package is required. The border stays on.|Requiere instalar un MSIX. Se mantiene el borde.|Потрібно встановити MSIX. Рамка залишиться.
+ask|Требуется разрешение Windows. Индикатор останется.|Requires Windows consent. The capture indicator stays visible.|Windows debe autorizarlo. El indicador seguirá visible.|Потрібна згода Windows. Індикатор залишиться.
+asking|Ожидается ответ Windows…|Waiting for Windows…|Esperando a Windows…|Очікування Windows…
+allowed|Для каждой записи и повтора с разрешения Windows.|For every capture and replay with Windows consent.|Para cada captura y repetición con permiso de Windows.|Для кожного запису й повтору з дозволу Windows.
+denied|Разрешение не получено. Рамка останется.|Permission not granted. The border stays on.|Permiso denegado. Se mantiene el borde.|Дозволу немає. Рамка залишиться.
+retained|Windows сохранила рамку.|Windows kept the border.|Windows mantuvo el borde.|Windows залишила рамку.
+applied|Без рамки по разрешению Windows.|Borderless mode requested with Windows consent.|Sin borde con permiso de Windows.|Без рамки з дозволу Windows.
+replayTitle|Мгновенный повтор|Instant replay|Repetición instantánea|Миттєвий повтор
+recent|Последние записи|Recent recordings|Grabaciones recientes|Останні записи
+keypage|Горячие клавиши|Keyboard shortcuts|Atajos de teclado|Гарячі клавіші
+motion2|Анимации|Motion|Animaciones|Анімації
+avatar2|Чибик|Avatar|Avatar|Чибік
+screen|Монитор|Monitor|Monitor|Монітор
+clear|Прозрачный|Transparent|Transparente|Прозорий
+res|Разрешение|Resolution|Resolución|Роздільність
+fps|Кадров в секунду|Frames per second|Fotogramas por segundo|Кадрів за секунду
+rate|Битрейт, Мбит/с|Bitrate, Mbps|Tasa de bits, Mbps|Бітрейт, Мбіт/с
+encoder|Кодирование H.264|H.264 encoding|Codificación H.264|Кодування H.264
+auto|Авто · приоритет GPU|Auto · prefer GPU|Auto · preferir GPU|Авто · перевага GPU
+soft|Программное|Software|Software|Програмне
+sound|Системный звук|System audio|Audio del sistema|Звук системи
+mic|Микрофон|Microphone|Micrófono|Мікрофон
+audio|Запись звука|Audio input|Entrada de audio|Аудіовхід
+border2|Запись без рамки|Borderless capture|Captura sin borde|Запис без рамки
+next|Автоматически|Automatic|Automático|Автоматично
+high|120 FPS — экспериментальный режим. Возможны пропуски кадров. Для стабильности выберите 60 FPS.|120 fps is experimental. Frames may be dropped. Select 60 fps for better stability.|120 fps es experimental. Puede perder fotogramas. Usa 60 fps para mayor estabilidad.|120 кадрів/с — експериментальний режим. Для стабільності виберіть 60.
+policy|Частота целевая. При сбоях выберите программное кодирование до 1080p30.|Target frame rate. For software encoding select up to 1080p30.|Frecuencia objetivo. Por software hasta 1080p30.|Цільова частота. Для програмного кодування до 1080p30.
+press|Нажмите сочетание…|Press shortcut…|Pulsa un atajo…|Натисніть клавіші…
+keyhelp|Выберите команду и нажмите сочетание. Enter — применить, Esc — отменить. F12 и Alt+Z недоступны.|Select an action and press a shortcut. Enter applies, Esc cancels. F12 and Alt+Z are unavailable.|Selecciona una acción y pulsa un atajo. Intro aplica y Esc cancela. F12 y Alt+Z no están disponibles.|Виберіть дію та натисніть клавіші. Enter підтверджує, Esc скасовує. F12 і Alt+Z недоступні.
+none|Пока нет записей MP4|No MP4 recordings yet|Aún no hay vídeos MP4|Поки немає записів MP4
+cache|Буфер|Buffer|Búfer|Буфер
+free|Свободно|Free|Libre|Вільно
+noSource|Источник не выбран|No source selected|Sin fuente|Джерело не вибрано
+nosound|Без системного звука|No system audio|Sin audio del sistema|Без звуку системи
+profile|Выберите другой профиль|Choose a different profile|Elige otro perfil|Виберіть інший профіль
+audioerr|Звук недоступен. Выберите другое устройство или вариант Windows по умолчанию.|Audio unavailable. Choose another device or the Windows default.|Revisa los dispositivos de audio en Ajustes|Перевірте аудіопристрої в налаштуваннях
+encode|Ошибка кодирования · смените профиль|Encoding failed · change profile|Error de codificación · cambia de perfil|Помилка кодування · змініть профіль
+enable|Вкл. / выкл. буфер|Toggle replay buffer|Alternar repetición|Перемкнути повтор
+launch|Ошибка запуска|Unable to start|No se pudo iniciar|Не вдалося запустити
+last|Последний ролик|Latest video|Último vídeo|Останнє відео
+capture|Настройки записи|Recording settings|Ajustes de grabación|Налаштування запису
+quality|Источник и качество|Source and quality|Fuente y calidad|Джерело та якість
+minutes|Длина отката|Replay length|Duración del clip|Довжина повтору
+src|Источник|Source|Fuente|Джерело
+all|Все анимации|All animations|Animaciones|Усі анімації
+light|Минимальная нагрузка|Low power|Bajo consumo|Низьке навантаження
+groups|Элементы|Elements|Elementos|Елементи
+tiles|Плитки|Tiles|Tarjetas|Плитки
+icons|Иконки|Icons|Iconos|Значки
+trans|Переходы и звук|Transitions and mixer|Transiciones y mezcla|Переходи та мікшер
+toast|Уведомления|Notifications|Avisos|Сповіщення
+speed|Скорость|Speed|Velocidad|Швидкість
+show|Показывать|Show avatar|Mostrar avatar|Показати чибіка
+demo|Предпросмотр|Preview|Vista previa|Перегляд
+hud|Угол HUD|HUD corner|Esquina del HUD|Кут HUD
+gap|Отступ|Margin|Margen|Відступ
+zoom|Масштаб|Scale|Escala|Масштаб
+full|На весь экран|Full screen|Pantalla completa|На весь екран
+themes|Темы|Theme|Tema|Тема
+play|Открыть|Play|Reproducir|Відтворити
+device|Тест берёт 1,5 с звука и воспроизводит через выход Windows по умолчанию. Файл не создаётся.|Test samples 1.5 s and plays through the Windows default output. No file is saved.|La prueba toma 1,5 s de audio y reproduce por la salida predeterminada. No guarda archivos.|Тест відтворить 1,5 с звуку через стандартний вихід Windows. Файл не створюється.
+winDefault|Устройство Windows по умолчанию|Windows default device|Dispositivo predeterminado de Windows|Стандартний пристрій Windows
+badRoute|Выберите другое устройство|Choose another device|Elige otro dispositivo|Виберіть інший пристрій
+missingRoute|Устройство недоступно|Device unavailable|Dispositivo no disponible|Пристрій недоступний
+routeSelected|Выбрано|Selected|Seleccionado|Вибрано
+shortTest|Тест|Test|Probar|Тест
+shortStop|Стоп|Stop|Parar|Стоп
+shortMissing|Нет устройства|Unavailable|No disponible|Недоступно
+tryAudio|Тест звука|Test audio|Probar audio|Тест звуку
+probeStop|Прервать|Cancel test|Cancelar prueba|Скасувати тест
+silent|Нет сигнала|No signal|Sin señal|Немає сигналу
+done|Запись сохранена|Recording saved|Grabación guardada|Запис збережено
+missingAudio|В MP4 отсутствует аудиодорожка|No audio track in MP4|MP4 sin pista de audio|Немає звукової доріжки в MP4
+micOn|Микрофон включён|Microphone on|Micrófono activo|Мікрофон увімкнено
+micOff|Микрофон выключен|Microphone off|Micrófono apagado|Мікрофон вимкнено
+on|Вкл.|On|Sí|Увімк.
+off|Выкл.|Off|No|Вимк.
+trans|Переходы|Transitions|Transiciones|Переходи
+uiSound|Звук интерфейса|Interface sound|Sonido de interfaz|Звук інтерфейсу
+whole|Весь экран|Entire screen|Toda la pantalla|Увесь екран
+display|Монитор|Display|Pantalla|Екран
+primary|Основной|Primary|Principal|Основний
+windows|Окна|Windows|Ventanas|Вікна
+more|Другие окна в Windows|Other windows in Windows|Otras ventanas de Windows|Інші вікна Windows
+osConsent|Выберите источник, затем подтвердите его в Windows. Будет захвачен только выбранный там источник.|Choose a source and confirm it in Windows. Only the source selected there will be captured.|Elige una fuente y confírmala en Windows. Solo se captura la fuente confirmada.|Виберіть джерело й підтвердьте у Windows. Захоплюється лише підтверджене джерело.
+confirmSource|Проверьте источник|Check your source|Verifica la fuente|Перевірте джерело
+actual|Windows выбрала|Windows selected|Elegida en Windows|Вибрано у Windows
+wanted|Запрошено в Орионе|Requested in Orion|Solicitada en Orion|Запитано в Orion
+confirmHint|Для записи всего рабочего стола выберите экран в окне Windows. Если источник не совпадает, повторите выбор.|For the entire desktop select a display in Windows. If the source differs, choose again.|Para todo el escritorio elige una pantalla en Windows. Si no coincide, vuelve a elegir.|Для всього робочого столу виберіть екран у Windows. Якщо джерело інше, повторіть вибір.
+accept|Сохранить выбор|Keep selection|Mantener selección|Залишити вибір
+direct|Нажмите на нужный источник. Windows может запросить подтверждение.|Select a source. Windows may ask for confirmation.|Elige una fuente. Windows puede pedir confirmación.|Виберіть джерело. Windows може запитати підтвердження.
+fallback|Прямой выбор недоступен. Подтвердите источник в Windows.|Direct selection unavailable. Choose a source in Windows.|Selección directa no disponible. Elige en Windows.|Прямий вибір недоступний. Виберіть у Windows.
+paletteFx|Характер звука|Sound preset|Efecto de sonido|Звуковий ефект
+softFx|Мягкий|Soft|Suave|М’який
+glassFx|Стекло|Glass|Cristal|Скло
+dustFx|Шорох|Rustle|Susurro|Шелест
+listen|Прослушать|Audition|Escuchar|Прослухати
+clickFx|Нажатие|Click|Clic|Клік
+showFx|Открытие|Open|Abrir|Відкрити
+hideFx|Закрытие|Close|Cerrar|Закрити
+stateFx|Статус|Status|Estado|Стан
+resetKey|Сбросить|Reset|Restablecer|Скинути
+applyKey|Применить|Apply|Aplicar|Застосувати
+editKey|Новое сочетание|New shortcut|Nuevo atajo|Нова комбінація
+directRecord|Нажмите на монитор или окно, чтобы начать запись. Windows может запросить подтверждение.|Select a display or window to start recording. Windows may ask for confirmation.|Elige una pantalla o ventana para grabar. Windows puede pedir confirmación.|Виберіть екран чи вікно для запису. Windows може запитати підтвердження.
+directReplay|Нажмите на монитор или окно, чтобы включить буфер повтора. Windows может запросить подтверждение.|Select a display or window to start buffering. Windows may ask for confirmation.|Elige una pantalla o ventana para el búfer. Windows puede pedir confirmación.|Виберіть екран чи вікно для буфера. Windows може запитати підтвердження.
+recordHud|HUD записи|Recording HUD|HUD de grabación|HUD запису
+hudSetup|Настроить карточку записи|Customize recording HUD|Configurar HUD de grabación|Налаштувати HUD запису
+demoNote|Предпросмотр • Пример без захвата экрана и микрофона. Изменения сохраняются автоматически.|Preview • No screen or microphone capture. Changes are saved automatically.|Vista previa sin captura ni micrófono. Se guardan los cambios.|Макет без захоплення екрана чи мікрофона. Зміни зберігаються автоматично.
+arrangement|Компоновка|Layout|Diseño|Компонування
+vertical|Вертикальная|Vertical|Vertical|Вертикально
+horizontal|Горизонтальная|Horizontal|Horizontal|Горизонтально
+opacity|Плотность фона|Background opacity|Opacidad del fondo|Непрозорість фону
+elementsHud|Показывать|Show|Mostrar|Показати
+timeHud|Таймер|Timer|Tiempo|Таймер
+signalHud|Шкала сигнала|Level bar|Nivel|Рівень
+edgeHud|Контур|Outline|Contorno|Контур
+hudFx|Анимации HUD|HUD animation|Animación del HUD|Анімація HUD
+hudReset|Сбросить HUD|Reset HUD|Restablecer HUD|Скинути HUD
+showAvatar|Показывать чибика|Show avatar|Mostrar avatar|Показати чибіка
+showName|Показывать название|Show name|Mostrar nombre|Показати назву
+appearance|Внешний вид|Appearance|Aspecto|Вигляд
+follow|По текущему монитору|Follow pointer|Seguir puntero|За вказівником
+pin|Закрепить на|Pin to display|Fijar pantalla|Закріпити екран
+screenHint|В автоматическом режиме экран выбирается по курсору при открытии. Повторное нажатие «Закрепить» меняет монитор. Источник записи и HUD не меняются.|Follow uses the pointer at opening. Click the pin button again to cycle displays. Recording source and HUD stay unchanged.|Se usa el puntero al abrir. Pulsa otra vez para cambiar de pantalla. La fuente y el HUD no cambian.|Екран під вказівником під час відкриття. Повторне натискання змінює екран. Джерело й HUD не змінюються.
+ringHint|Сохранение не останавливает буфер. Для одновременной записи сначала включите повтор.|Saving keeps the buffer active. For both modes, enable replay first.|Guardar no detiene el búfer. Activa la repetición primero para usar ambos modos.|Збереження не зупиняє буфер. Для обох режимів спочатку ввімкніть повтор.
+joining|Начало записи…|Starting recording…|Iniciando grabación…|Починається запис…
+both|REC + буфер|REC + buffer|REC + búfer|REC + буфер
+movieSaved|Запись сохранена|Recording saved|Grabación guardada|Запис збережено
+movieError|Ошибка сборки MP4. Проверьте сегменты в .OrionReplay-*|MP4 failed. Check segments in .OrionReplay-*|Error de MP4. Revisa .OrionReplay-*|Помилка MP4. Перевірте .OrionReplay-*
+cacheError|Не удалось очистить кэш|Cache cleanup failed|Error al limpiar caché|Помилка очищення кешу
+stopBoth|Стоп всё|Stop all|Parar todo|Стоп усе
+defaults|Сброс|Reset|Restablecer|Скинути
+resetLook|Сбросить оформление|Reset appearance|Restablecer aspecto|Скинути вигляд
+resetQuality|Сбросить запись и звук|Reset recording and audio|Restablecer vídeo y audio|Скинути запис і звук
+chooseFolder|Выбрать папку|Choose folder|Elegir carpeta|Вибрати теку
+directory|Сохранение видео|Video storage|Ubicación de vídeos|Сховище відео
+localOnly|Выберите локальный несинхронизируемый каталог|Choose a local folder without synchronization|Elige una carpeta local sin sincronización|Виберіть локальну теку без синхронізації
+startup|Запускать вместе с Windows|Start with Windows|Iniciar con Windows|Запуск із Windows
+startupFail|Проверьте разрешение в автозагрузке Windows.|Unavailable. Check the Startup shortcut.|Revisa el acceso directo de inicio.|Перевірте ярлик автозапуску.
+trayStart|В трее, без записи и буфера|Tray only, no capture or replay|En la bandeja sin captura ni búfer|У треї без запису й буфера
+motionSetup|Скорость и эффекты|Speed and effects|Velocidad y efectos|Швидкість та ефекти
+panelSetup|Настроить панель|Customize panel|Configurar panel|Налаштувати панель
+langSetup|Выбрать язык|Choose language|Elegir idioma|Вибрати мову
+custom|Своя тема|Custom theme|Tema propio|Власна тема
+redC|Красный|Red|Rojo|Червоний
+greenC|Зелёный|Green|Verde|Зелений
+blueC|Синий|Blue|Azul|Синій
+contrast|Для читаемости задайте хотя бы один канал от 150.|Use at least one channel of 150 or more for readability.|Usa al menos un canal de 150 o más.|Для читабельності вкажіть хоча б один канал від 150.
+cue3|Листва|Leaves|Hojas|Листя
+cue4|Шёлк|Silk|Seda|Шовк
+cue5|Песок|Sand|Arena|Пісок
+cue6|Толчок|Thump|Golpe|Поштовх
+cue7|Капля|Drop|Gota|Крапля
+cue8|Искра|Spark|Chispa|Іскра
+cue9|Клавиша|Keycap|Tecla|Клавіша
+cue10|Пузырёк|Bubble|Burbuja|Бульбашка
+cue11|Резонанс|Resonance|Resonancia|Резонанс
+cue12|Двойной шорох|Double rustle|Doble susurro|Подвійний шелест
+customEdit|Редактор цвета|Color editor|Editor de color|Редактор кольору
+unavailableStart|Недоступно|Unavailable|No disponible|Недоступно
+theme0|Бордовая|Burgundy|Burdeos|Бордова
+theme1|Полночь|Midnight Blue|Azul noche|Північ
+theme2|Изумруд|Emerald|Esmeralda|Смарагд
+theme3|Янтарь|Amber|Ámbar|Бурштин
+theme4|Фиолетовая|Violet|Violeta|Фіолетова
+theme5|Арктика|Arctic Cyan|Cian ártico|Арктика
+openThemes|Выбрать тему и цвет|Choose theme and color|Tema y color|Вибрати тему й колір
+autoCheck|Перед захватом проверим разрешение Windows.|Windows permission is checked before capture.|Se verifica el permiso de Windows antes de capturar.|Перевіримо дозвіл Windows перед захопленням.
+introBorder|Windows отмечает захват жёлтой рамкой. Разрешить Orion автоматически убирать её для записи и мгновенного повтора? Статус останется на панели и в трее. Захват сейчас не начнётся. Выбор можно изменить в настройках записи.|Windows marks capture with a yellow border. Allow Orion to hide it automatically for recordings and replays? Status stays visible on the panel and in the tray. Capture will not start now. You can change this in recording settings.|Windows indica la captura con un borde amarillo. ¿Permitir que Orion lo oculte al grabar o repetir? El estado seguirá en el panel y la bandeja. No se iniciará la captura. Puedes cambiarlo en los ajustes de grabación.|Windows позначає захоплення жовтою рамкою. Дозволити Orion автоматично прибирати її для запису й повтору? Стан видно на панелі та в треї. Захоплення не почнеться. Вибір можна змінити в налаштуваннях запису.
+deferBorder|Не сейчас|Not now|Ahora no|Не зараз
+askBorder|Запросить у Windows|Ask Windows|Solicitar a Windows|Запитати у Windows
+
+miniReplay|Значок активного буфера|Active buffer icon|Icono de búfer activo|Значок активного буфера
+again|Выберите заново|Select again|Vuelve a elegir|Виберіть знову
+clipsDir|Папка откатов|Replay folder|Carpeta de repeticiones|Тека повторів
+sameVideo|Как у обычной записи|Match recording|Igual que grabación|Як у записі
+ownVideo|Отдельное качество|Custom quality|Calidad propia|Власна якість
+videoProfile|Качество|Quality|Calidad|Якість
+different|Для совместной записи нужны одинаковые источник и качество. Буфер продолжает работу.|Match source and quality to record together. Replay is still on.|Usa la misma fuente y calidad. El búfer sigue activo.|Виберіть однакові джерело та якість. Буфер працює.
+useBuffer|Источник активного повтора|Active replay source|Fuente de repetición activa|Джерело активного повтору
+ringOn|Включить буфер|Enable replay|Activar búfer|Увімкнути буфер
+permission|Windows запретила захват. Проверьте разрешение и выберите источник заново.|Windows denied capture. Check access and select again.|Windows denegó la captura. Comprueba los permisos.|Windows заборонила захоплення. Перевірте дозвіл.
+srcError|Источник недоступен. Проверьте окно и разрешения Windows.|Source unavailable. Check the window and permissions.|Revisa la ventana y los permisos de captura.|Перевірте вікно й дозволи Windows.
+gpuError|Не удалось создать устройство Direct3D. Проверьте видеодрайвер.|Direct3D unavailable. Check the display driver.|Comprueba el controlador de vídeo Direct3D.|Перевірте відеодрайвер Direct3D.
+tune|Подобрать настройки|Find settings|Ajustar calidad|Підібрати параметри
+checking|Проверка…|Testing…|Probando…|Перевірка…
+retryNow|Повторить|Retry|Reintentar|Повторити
+diagMore|Подробнее|Details|Detalles|Докладніше
+diagCopy|Скопировать диагностику|Copy diagnostics|Copiar diagnóstico|Копіювати діагностику
+copyFail|Буфер обмена занят|Clipboard busy|Portapapeles ocupado|Буфер обміну зайнятий
+noLog|Нет данных о запуске|No session data|Sin datos|Немає даних
+testInfo|До 5 тестов по 10 с. Только синтетические кадры и звук, без экрана и микрофона.|Up to 5 tests of 10 s. Synthetic only, no screen or microphone capture.|Prueba sintética sin capturar pantalla ni micrófono.|Тест без захоплення екрана й мікрофона.
+noProfile|Профиль не прошёл проверку. Проверьте драйвер и свободное место.|No profile passed. Check driver and free space.|Revisa el controlador y el espacio libre.|Перевірте драйвер і вільне місце.
+proposal|Рекомендация по короткому тесту. Для изменения качества нажмите «Применить».|Short test result. Apply to change quality.|Resultado de la prueba. Pulsa Aplicar para cambiar.|Результат тесту. Щоб змінити якість, натисніть «Застосувати».
+applyProbe|Применить|Apply|Aplicar|Застосувати
+
+
+interfaceSounds|Звуки интерфейса|Interface sounds|Sonidos de interfaz|Звуки інтерфейсу
+clickMe|Кликни|Click me|Haz clic|Натисни
+folders|Папки сохранения|Save folders|Carpetas de destino|Теки збереження
+foldersHint|Видео и откаты|Videos and replays|Vídeos y repeticiones|Відео й повтори
+
+
+
+uTitle|Центр обновлений|Update center|Actualizaciones|Центр оновлень
+uRepo|Репозиторий GitHub · владелец/проект|GitHub repository · owner/project|GitHub · propietario/proyecto|GitHub · власник/проєкт
+uMode|Выберите режим для сохранения адреса|Choose a mode to save the URL|Elige un modo para guardar la URL|Виберіть режим для збереження адреси
+uManual|Вручную|Manual|Manual|Вручну
+uNotify|Уведомлять|Notify|Notificar|Сповіщати
+uAuto|Автоматически|Automatic|Automático|Автоматично
+uCheck|Проверить|Check now|Comprobar|Перевірити
+uInstall|Обновить|Update|Actualizar|Оновити
+uIdle|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha|Orion 0.1.14 Alpha
+uChecking|Проверка релиза…|Checking release…|Buscando versión…|Перевірка випуску…
+uInvalid|Укажите владельца и проект GitHub|Enter GitHub owner and repository|Indica el repositorio de GitHub|Вкажіть репозиторій GitHub
+uCurrent|Новых пакетов нет|No newer package|No hay paquetes nuevos|Нових пакетів немає
+uFound|Доступно обновление|Update available|Actualización disponible|Доступне оновлення
+uReady|Обновление подготовлено. Выйдите через трей и откройте Orion.|Update staged. Exit from the tray and reopen Orion.|Sal desde la bandeja y vuelve a abrir Orion.|Вийдіть через трей та відкрийте Orion.
+uBusy|Проверка отложена до завершения захвата|Deferred during capture|En espera durante la captura|Відкладено до завершення захоплення
+uError|Сбой проверки или установки. Проверьте сеть, адрес и подпись.|Check or installation failed. Check network, URL and signature.|Comprueba la red, URL y firma.|Перевірте мережу, адресу й підпис.
+uHint|Alpha · Проверка при открытии и каждые 6 часов. Авто устанавливает подписанный MSIX после выхода.|Alpha · Checks on opening and every 6 hours. Auto applies a signed MSIX on exit.|Alpha · Al abrir y cada 6 h. Instalación automática al salir.|Alpha · При відкритті й кожні 6 год. Зміни після виходу.
+uPortable|Portable · Установка доступна в версии MSIX.|Portable · Installation requires MSIX.|Portable · Requiere MSIX para instalar.|Portable · Для встановлення потрібен MSIX.

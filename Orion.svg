@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230">
+<defs><linearGradient id="g" x2="1" y2=".2"><stop stop-color="#111116"/><stop offset="1" stop-color="#390f1d"/></linearGradient></defs>
+<rect width="960" height="230" rx="24" fill="url(#g)"/>
+<g fill="none" stroke="#fa395d" opacity=".28" transform="translate(815 112) rotate(-32)">
+<ellipse rx="224" ry="67"/><ellipse rx="210" ry="94"/><circle r="133"/><circle r="80"/></g>
+<circle cx="812" cy="114" r="26" fill="#ff3858"/><circle cx="812" cy="114" r="40" fill="none" stroke="#ff6276"/>
+<g transform="translate(53 56) scale(3.6)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none">
+<path d="M 7,4 L 17,4 L 22,9 L 22,19 L 17,24 L 7,24 L 2,19 L 2,9 Z" stroke="#ff4059"/><circle cx="24.5" cy="4" r="2" fill="#ff9ca8"/><path d="M 33,24 L 33,4 L 45,4 L 49,8 L 49,13 L 45,17 L 33,17 M 58,4 L 58,24 L 74,4 L 74,24 M 87,4 L 97,4 L 102,9 L 102,19 L 97,24 L 87,24 L 82,19 L 82,9 Z M 111,4 L 111,24 M 125,4 L 125,24 M 111,14 L 125,14" stroke="#ff9ca8"/></g>
+<text x="58" y="43" font-family="monospace" font-size="14" letter-spacing="4" fill="#ff607a">WINDOWS x64   /   ALPHA</text>
+<text x="58" y="190" font-family="Segoe UI, sans-serif" font-size="22" fill="#f6e8ef">Запись экрана и мгновенный повтор</text></svg>
